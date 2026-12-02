@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدرس الأول: ما البرنامج؟ — أ. يارا الغامدي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      color: #ffffff;
+      user-select: none;
+    }
+    .font-cairo { font-family: 'Cairo', sans-serif; }
+    .font-code { font-family: 'JetBrains Mono', monospace; direction: ltr; unicode-bidi: embed; }
+
+    /* Vibrant Lively Animated Gradient Background */
+    @keyframes vibrantShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .vibrant-bg {
+      background: linear-gradient(130deg, #3b0764 0%, #5b21b6 24%, #0e7490 52%, #be185d 78%, #065f46 100%);
+      background-size: 320% 320%;
+      animation: vibrantShift 18s ease infinite;
+    }
+
+    /* Glass & Luminous Surfaces */
+    .glass-hud {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    }
+    .glass-footer {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+    }
+    .luminous-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.26);
+    }
+
+    /* Energetic Buttons */
+    .btn-vibrant {
+      background: linear-gradient(135deg, #7c3aed 0%, #f43f5e 52%, #f59e0b 100%);
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-vibrant:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 30px rgba(245, 158, 11, 0.52); }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-cyan:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(6, 182, 212, 0.55); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-emerald:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(16, 185, 129, 0.55); }
+
+    /* Slide Deck Stage */
+    .slide-stage {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 120px);
+      margin-top: 64px;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-36px) scale(0.96);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 999px; }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(6, 182, 212, 0.5); }
+      50% { box-shadow: 0 0 36px rgba(245, 158, 11, 0.78); }
+    }
+    .pulse-glow { animation: pulseGlow 2.6s ease-in-out infinite; }
+
+    /* 3D Flip Cards */
+    .flip-wrap { perspective: 1000px; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Code Tracing Highlight */
+    .code-line { transition: background 0.25s ease, border-color 0.25s ease; border-right: 4px solid transparent; }
+    .code-line.active-line { background: rgba(6, 182, 212, 0.28); border-right-color: #f59e0b; }
+  </style>
+</head>
+<body class="vibrant-bg">
+  <!-- Interactive Falling Python & Coding Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="fixed inset-0 z-50 pointer-events-none"></canvas>
+
+  <!-- ==================== TOP SMARTBOARD HUD ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 h-16 px-3 md:px-5 glass-hud flex items-center justify-between gap-2">
+    <!-- Identity -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-500 via-pink-500 to-amber-400 flex items-center justify-center text-xl shadow-lg shrink-0">🐍</div>
+      <div class="truncate">
+        <div class="font-cairo font-black text-xs md:text-sm text-white truncate">أ. يارا الغامدي | الصف الأول المتوسط</div>
+        <div class="text-[11px] text-cyan-200 font-bold truncate">المهارات الرقمية · الدرس الأول: ما البرنامج؟</div>
+      </div>
+    </div>
+
+    <!-- Team Stars Counter -->
+    <div id="hudTeams" class="hidden xl:flex items-center gap-1.5"></div>
+
+    <!-- Timer & Smartboard Controls -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-950/75 border border-cyan-300/40">
+        <span id="hudTimerDisplay" class="font-code text-xs md:text-sm font-bold text-amber-300 min-w-[44px] text-center">01:00</span>
+        <button onclick="toggleHudTimer()" id="hudTimerBtn" title="تشغيل/إيقاف المؤقّت" class="px-1.5 py-0.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[11px] font-bold text-white cursor-pointer">▶</button>
+        <button onclick="setHudTimer(30)" class="hidden sm:inline px-1.5 py-0.5 rounded-lg bg-white/10 hover:bg-white/25 text-[10px] font-code text-cyan-200 cursor-pointer">30s</button>
+        <button onclick="setHudTimer(60)" class="hidden sm:inline px-1.5 py-0.5 rounded-lg bg-white/10 hover:bg-white/25 text-[10px] font-code text-cyan-200 cursor-pointer">60s</button>
+        <button onclick="setHudTimer(120)" class="hidden sm:inline px-1.5 py-0.5 rounded-lg bg-white/10 hover:bg-white/25 text-[10px] font-code text-cyan-200 cursor-pointer">120s</button>
+        <button onclick="resetHudTimer()" title="إعادة ضبط" class="px-1.5 py-0.5 rounded-lg bg-white/10 hover:bg-rose-500/80 text-[11px] text-white cursor-pointer">↺</button>
+      </div>
+
+      <button onclick="openModal('teamsModal')" title="نجوم المجموعات" class="xl:hidden px-2.5 py-1.5 rounded-xl bg-amber-400/25 hover:bg-amber-400/45 border border-amber-300/60 text-xs font-bold text-amber-200 cursor-pointer">⭐</button>
+      <button onclick="toggleSound()" id="soundToggleBtn" title="كتم/تشغيل الصوت" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs cursor-pointer">🔊</button>
+      <button onclick="openModal('overviewModal')" title="نظرة عامة على الشرائح (G)" class="px-2.5 py-1.5 rounded-xl bg-purple-500/45 hover:bg-purple-500/70 border border-purple-200/40 text-xs font-bold text-white cursor-pointer">⊞</button>
+      <button onclick="toggleBlackout()" title="شاشة تركيز سوداء (B)" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs cursor-pointer">🌙</button>
+      <button onclick="toggleFullscreen()" title="ملء الشاشة (F)" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/45 hover:bg-cyan-500/70 border border-cyan-200/40 text-xs cursor-pointer">⛶</button>
+    </div>
+  </header>
+
+  <!-- ==================== 18 INTERACTIVE SLIDES ==================== -->
+  <main class="slide-stage z-10">
+
+    <!-- SLIDE 1: CREATIVE START SCREEN -->
+    <section class="slide active" data-title="شاشة البداية الإبداعية">
+      <div class="max-w-4xl w-full text-center space-y-6">
+        <div class="flex items-center justify-center gap-6">
+          <div class="float-slow w-20 h-20 md:w-24 md:h-24 rounded-3xl glass-panel border-2 border-cyan-300/80 flex items-center justify-center text-4xl md:text-5xl pulse-glow">🐍</div>
+          <div class="text-3xl md:text-4xl text-amber-300 font-black animate-pulse">✦</div>
+          <div class="float-slow w-20 h-20 md:w-24 md:h-24 rounded-3xl glass-panel border-2 border-emerald-300/80 flex flex-col items-center justify-center shadow-2xl" style="animation-delay:0.55s;">
+            <span class="font-code font-black text-2xl md:text-3xl bg-gradient-to-r from-emerald-300 to-amber-300 bg-clip-text text-transparent">PC</span>
+            <span class="font-code text-[10px] text-emerald-200">PyCharm</span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-white/15 border border-cyan-200/50 text-cyan-100 font-cairo font-extrabold text-xs md:text-sm">
+            <span>💻 المهارات الرقمية</span>
+            <span>—</span>
+            <span>الصف الأول المتوسط</span>
+          </div>
+          <h1 class="font-cairo font-black text-4xl sm:text-6xl md:text-7xl bg-gradient-to-l from-amber-200 via-pink-200 to-cyan-200 bg-clip-text text-transparent drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)] leading-tight py-1">
+            الدرس الأول: ما البرنامج؟
+          </h1>
+          <div class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel border-2 border-amber-300/70 shadow-xl">
+            <span class="text-2xl">👩‍🏫</span>
+            <span class="font-cairo font-black text-base md:text-xl text-amber-200">معلمة المادة: أ. يارا الغامدي</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button onclick="goToSlide(1)" class="btn-vibrant px-10 py-4 rounded-2xl font-cairo font-black text-lg md:text-xl text-white cursor-pointer border-2 border-white/40">
+            انطلقي في مغامرة البرمجة 🚀
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: LESSON INTRO VIDEO -->
+    <section class="slide" data-title="فيديو مقدمة الدرس">
+      <div class="max-w-5xl w-full space-y-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div>
+            <h2 class="font-cairo font-black text-2xl md:text-3xl text-white">🎬 فيديو مقدمة الدرس</h2>
+            <p class="text-xs md:text-sm text-cyan-100 font-bold">شاهدي المقدمة واستعدي لاكتشاف كيف يفكر الحاسب</p>
+          </div>
+          <button onclick="playCinematicIntro()" class="btn-vibrant px-5 py-2.5 rounded-xl font-cairo font-black text-xs md:text-sm text-white cursor-pointer border border-white/30">
+            ▶ تشغيل العرض التفاعلي المتحرك
+          </button>
+        </div>
+
+        <div class="relative w-full aspect-video max-h-[60vh] rounded-3xl overflow-hidden border-2 border-cyan-300/70 bg-slate-950 shadow-2xl flex items-center justify-center">
+          <video id="introVideoEl" controls playsinline class="w-full h-full object-contain bg-black">
+            <source src="intro.mp4" type="video/mp4" />
+            <source src="فيديو بدون عنوان.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Stylish Built-in Theatre Screen when MP4 is not next to HTML -->
+          <div id="cinemaFallback" class="hidden absolute inset-0 vibrant-bg flex flex-col items-center justify-center text-center p-6 space-y-5">
+            <div class="w-20 h-20 rounded-3xl bg-white/15 border-2 border-amber-300 flex items-center justify-center text-4xl float-slow shadow-2xl">🎬</div>
+            <div class="space-y-1.5">
+              <h3 class="font-cairo font-black text-xl md:text-3xl text-white">وراء كل برنامج.. فكرة ذكية!</h3>
+              <p class="text-xs md:text-sm text-cyan-100 max-w-lg mx-auto">اضغطي للبدء في عرض مقدمة الدرس التفاعلية الآن</p>
+            </div>
+            <button onclick="playCinematicIntro()" class="btn-vibrant px-8 py-3.5 rounded-2xl font-cairo font-black text-sm md:text-base text-white cursor-pointer border border-white/40">
+              ▶ ابدئي عرض المقدمة الآن
+            </button>
+          </div>
+
+          <!-- Animated Alternative Presentation -->
+          <div id="cinematicPlayer" class="hidden absolute inset-0 vibrant-bg flex flex-col items-center justify-center text-center p-6 md:p-10 space-y-5">
+            <div id="cineVisual" class="min-h-[110px] flex items-center justify-center"></div>
+            <div id="cineText" class="font-cairo font-black text-2xl md:text-4xl text-white drop-shadow-lg max-w-3xl leading-relaxed"></div>
+            <div class="w-72 md:w-96 h-3 rounded-full bg-white/25 overflow-hidden border border-white/40">
+              <div id="cineBar" class="h-full bg-gradient-to-l from-amber-300 via-pink-400 to-cyan-300 w-0 transition-all duration-500"></div>
+            </div>
+            <button onclick="stopCinematicIntro()" class="px-5 py-2 rounded-xl bg-black/45 hover:bg-black/70 text-xs md:text-sm font-cairo font-bold text-white cursor-pointer border border-white/30">
+              إغلاق العرض التفاعلي ✕
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: CLASSROOM RULES -->
+    <section class="slide" data-title="قوانين صفنا لهذا اليوم">
+      <div class="max-w-6xl w-full space-y-5">
+        <div class="text-center space-y-1">
+          <h2 class="font-cairo font-black text-2xl md:text-4xl text-white">قوانين صفنا لهذا اليوم</h2>
+          <p class="text-xs md:text-sm text-amber-200 font-bold">انقري على كل بطاقة لتفعيل ميثاق المعمل الحضوري ✨</p>
+        </div>
+        <div id="rulesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="rulesProgress" class="text-center font-cairo font-extrabold text-sm text-amber-200"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: OBJECTIVES & JOURNEY ROADMAP -->
+    <section class="slide" data-title="أهداف الدرس ومخطط سير الرحلة">
+      <div class="max-w-6xl w-full space-y-5">
+        <div class="text-center">
+          <h2 class="font-cairo font-black text-2xl md:text-4xl text-white">🗺️ أهداف الدرس ومخطط سير الرحلة</h2>
+        </div>
+
+        <!-- Visual Journey Roadmap -->
+        <div class="glass-panel p-5 rounded-3xl">
+          <div class="font-cairo font-black text-sm md:text-base text-amber-300 mb-3">محطات رحلتنا المعرفية اليوم:</div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="p-3.5 rounded-2xl bg-purple-600/50 border border-purple-200/50 text-center space-y-1">
+              <div class="text-2xl">🔐</div>
+              <div class="font-cairo font-black text-xs md:text-sm text-white">١. البرنامج ولغة الآلة</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-cyan-600/50 border border-cyan-200/50 text-center space-y-1">
+              <div class="text-2xl">🐍</div>
+              <div class="font-cairo font-black text-xs md:text-sm text-white">٢. بايثون وPyCharm</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-pink-600/50 border border-pink-200/50 text-center space-y-1">
+              <div class="text-2xl">🔀</div>
+              <div class="font-cairo font-black text-xs md:text-sm text-white">٣. الخوارزمية والمخطط</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-600/50 border border-emerald-200/50 text-center space-y-1">
+              <div class="text-2xl">💻</div>
+              <div class="font-cairo font-black text-xs md:text-sm text-white">٤. التطبيق والتدريبات</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-500/50 border border-amber-200/50 text-center space-y-1 col-span-2 sm:col-span-1">
+              <div class="text-2xl">🏆</div>
+              <div class="font-cairo font-black text-xs md:text-sm text-white">٥. التحديات والختام</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Objectives -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="luminous-card p-4 rounded-2xl flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-2xl bg-purple-600 text-white font-cairo font-black text-lg flex items-center justify-center shrink-0">١</span>
+            <p class="font-cairo font-bold text-sm md:text-base text-slate-800">أن تُعرّف الطالبة المقطع البرمجي ولغة الآلة ودور المحوّل البرمجي.</p>
+          </div>
+          <div class="luminous-card p-4 rounded-2xl flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-2xl bg-cyan-600 text-white font-cairo font-black text-lg flex items-center justify-center shrink-0">٢</span>
+            <p class="font-cairo font-bold text-sm md:text-base text-slate-800">أن تُميّز لغة بايثون ومكونات بيئة التطوير PyCharm.</p>
+          </div>
+          <div class="luminous-card p-4 rounded-2xl flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-2xl bg-pink-600 text-white font-cairo font-black text-lg flex items-center justify-center shrink-0">٣</span>
+            <p class="font-cairo font-bold text-sm md:text-base text-slate-800">أن تُصمّم خوارزمية ومخططاً انسيابياً صحيحاً لحل مشكلة.</p>
+          </div>
+          <div class="luminous-card p-4 rounded-2xl flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-cairo font-black text-lg flex items-center justify-center shrink-0">٤</span>
+            <p class="font-cairo font-bold text-sm md:text-base text-slate-800">أن تتتبع وتنفّذ مقطعاً برمجياً بسيطاً بلغة بايثون.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: INTERACTIVE PYCHARM TOUR -->
+    <section class="slide" data-title="جولة تفاعلية في بيئة PyCharm">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div>
+            <h2 class="font-cairo font-black text-2xl md:text-3xl text-white">💻 جولة تفاعلية في بيئة PyCharm</h2>
+            <p class="text-xs md:text-sm text-cyan-100 font-bold">استكشفي أجزاء الواجهة ثم اضغطي زر التشغيل الأخضر (Run) ▶</p>
+          </div>
+          <button onclick="runPyCharmDemo()" class="btn-emerald px-5 py-2.5 rounded-2xl font-cairo font-black text-sm text-white cursor-pointer border border-white/30">
+            ▶ تشغيل البرنامج (Run)
+          </button>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden border-2 border-cyan-300/60 bg-[#1e1f22] shadow-2xl">
+          <div onclick="showPyCharmTip('menu')" class="px-4 py-2.5 bg-[#2b2d30] border-b border-slate-700 flex items-center justify-between cursor-pointer hover:bg-slate-700/60 transition">
+            <div class="flex items-center gap-3 text-xs font-code text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">PC</span>
+              <span>File</span><span>Edit</span><span>View</span><span>Run</span>
+              <span class="px-2 py-0.5 rounded-full bg-purple-500/40 text-purple-200 font-cairo text-[11px]">① شريط القوائم</span>
+            </div>
+            <button onclick="event.stopPropagation(); showPyCharmTip('run'); runPyCharmDemo();" class="px-3.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-code font-bold cursor-pointer">
+              ▶ Run main.py ④
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 min-h-[250px]">
+            <div onclick="showPyCharmTip('project')" class="md:col-span-3 p-4 bg-[#2b2d30]/75 border-l border-slate-700 cursor-pointer hover:bg-slate-700/40 transition space-y-2">
+              <div class="font-cairo font-bold text-xs text-cyan-300">② نافذة المشروع (Project)</div>
+              <div class="font-code text-xs text-slate-300 space-y-1.5">
+                <div>📁 MyFirstProject</div>
+                <div class="pr-4 text-amber-300">🐍 main.py</div>
+              </div>
+            </div>
+
+            <div onclick="showPyCharmTip('editor')" class="md:col-span-9 p-4 cursor-pointer hover:bg-slate-800/40 transition flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="font-cairo font-bold text-xs text-pink-300">③ محرر الأكواد (Code Editor)</div>
+                <div class="font-code text-sm md:text-base bg-[#141517] p-4 rounded-xl border border-slate-700 text-slate-200">
+                  <div><span class="text-slate-500">1</span>  <span class="text-slate-400"># برنامجي الأول بلغة بايثون</span></div>
+                  <div><span class="text-slate-500">2</span>  <span class="text-purple-400">print</span>(<span class="text-emerald-300">"مرحباً بكِ في عالم بايثون!"</span>)</div>
+                </div>
+              </div>
+
+              <div onclick="event.stopPropagation(); showPyCharmTip('console');" class="mt-4 p-3 rounded-xl bg-black/80 border border-emerald-500/50 cursor-pointer">
+                <div class="font-cairo font-bold text-[11px] text-emerald-300 mb-1">⑤ نافذة المخرجات (Console)</div>
+                <div id="pycharmConsole" class="font-cairo text-sm font-bold text-slate-400">اضغطي زر التشغيل الأخضر ▶ لرؤية المخرجات فوراً...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pycharmTipBox" class="luminous-card px-5 py-3 rounded-2xl text-center font-cairo font-bold text-sm text-indigo-950">
+          💡 انقري على أي جزء مرقّم في بيئة PyCharm بالأعلى للتعرّف على وظيفته!
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PROGRAM, MACHINE LANGUAGE & BINARY DECODING -->
+    <section class="slide" data-title="ما البرنامج ولغة الآلة">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1">
+          <span class="px-4 py-1 rounded-full bg-cyan-500/35 border border-cyan-200/50 text-cyan-100 text-xs font-cairo font-bold">استراتيجية فكّ الشفرة الثنائية</span>
+          <h2 class="font-cairo font-black text-2xl md:text-4xl text-white">ما البرنامج؟ وكيف يفهمنا الحاسب؟</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="luminous-card p-4 rounded-2xl border-r-4 border-purple-600">
+              <div class="font-cairo font-black text-sm md:text-base text-purple-900">📌 المقطع البرمجي</div>
+              <p class="text-xs md:text-sm text-slate-700 mt-1">مجموعة من الأوامر المكتوبة بلغة برمجة معينة لتنفيذ مهمة محددة؛ فالحاسب لا يتخذ قراراته بنفسه بل يتبع تعليمات دقيقة.</p>
+            </div>
+            <div class="luminous-card p-4 rounded-2xl border-r-4 border-cyan-600">
+              <div class="font-cairo font-black text-sm md:text-base text-cyan-900">🔢 لغة الآلة (0 و 1)</div>
+              <p class="text-xs md:text-sm text-slate-700 mt-1">اللغة الوحيدة التي يفهمها جهاز الحاسب وتتكون من الرقمين 0 و 1 فقط.</p>
+            </div>
+            <div class="luminous-card p-4 rounded-2xl border-r-4 border-amber-500">
+              <div class="font-cairo font-black text-sm md:text-base text-amber-900">⚙️ المحوّل البرمجي (Compiler)</div>
+              <p class="text-xs md:text-sm text-slate-700 mt-1">الأداة التي تحوّل تعليمات لغة البرمجة عالية المستوى إلى لغة الآلة لينفذها الحاسب.</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 glass-panel p-5 rounded-3xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-cairo font-black text-base text-amber-300">🔐 فكّي الشفرة: اضغطي مفاتيح لغة الآلة (0 / 1)</h3>
+              <span id="binaryDecimalOut" class="px-3.5 py-1 rounded-xl bg-cyan-500/35 border border-cyan-200/60 font-code text-sm font-bold text-white">القيمة العشرية: 0</span>
+            </div>
+            <div id="bitSwitches" class="grid grid-cols-4 gap-3"></div>
+            <div class="pt-2 border-t border-white/20 space-y-2">
+              <div class="font-cairo font-black text-sm text-pink-200">☀️ مثال يومي على اتباع القواعد (الاستيقاظ الصباحي):</div>
+              <div id="morningSteps" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PYTHON, 3D CURIOSITY CARDS & 6 LANGUAGES COMPARISON -->
+    <section class="slide" data-title="لغة بايثون وبطاقات الفضول">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1">
+          <h2 class="font-cairo font-black text-2xl md:text-4xl text-white">🐍 لغة بايثون وبطاقات الفضول ثلاثية الأبعاد</h2>
+          <p class="text-xs md:text-sm text-amber-200 font-bold">أنشأها جويدو فان روسوم عام ١٩٩١م · لغة عالمية عالية المستوى مفتوحة المصدر وسهلة التعلّم</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="flip-wrap h-40 cursor-pointer" onclick="this.classList.toggle('flipped'); playSfx('click');">
+            <div class="flip-inner">
+              <div class="flip-face glass-panel rounded-3xl p-4 flex flex-col items-center justify-center text-center border-2 border-cyan-300/60">
+                <div class="text-4xl mb-1.5">🐍</div>
+                <div class="font-cairo font-black text-sm md:text-base text-white">لماذا شعارها ثعبان؟</div>
+                <div class="text-[11px] text-cyan-200 mt-1">انقري لقلب البطاقة ↺</div>
+              </div>
+              <div class="flip-face flip-back luminous-card rounded-3xl p-4 flex items-center justify-center text-center">
+                <p class="font-cairo font-bold text-xs md:text-sm text-slate-800 leading-relaxed">سمّاها جويدو فان روسوم تيمّناً ببرنامج كوميدي مشهور، واختير شعار الثعبانين ليعبّر عن القوة والمرونة والبساطة في البرمجة!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-wrap h-40 cursor-pointer" onclick="this.classList.toggle('flipped'); playSfx('click');">
+            <div class="flip-inner">
+              <div class="flip-face glass-panel rounded-3xl p-4 flex flex-col items-center justify-center text-center border-2 border-emerald-300/60">
+                <div class="text-4xl mb-1.5">💻</div>
+                <div class="font-cairo font-black text-sm md:text-base text-white">لماذا سُمي PyCharm؟</div>
+                <div class="text-[11px] text-emerald-200 mt-1">انقري لقلب البطاقة ↺</div>
+              </div>
+              <div class="flip-face flip-back luminous-card rounded-3xl p-4 flex items-center justify-center text-center">
+                <p class="font-cairo font-bold text-xs md:text-sm text-slate-800 leading-relaxed">يجمع بين «Py» اختصاراً لبايثون و«Charm» أي السحر؛ لأنها بيئة ذكية تلوّن الكود وتكتشف الأخطاء وتجعل البرمجة ممتعة!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-wrap h-40 cursor-pointer" onclick="this.classList.toggle('flipped'); playSfx('click');">
+            <div class="flip-inner">
+              <div class="flip-face glass-panel rounded-3xl p-4 flex flex-col items-center justify-center text-center border-2 border-amber-300/60">
+                <div class="text-4xl mb-1.5">⚠️</div>
+                <div class="font-cairo font-black text-sm md:text-base text-white">معلومة ذهبية (ص ١٢٢)</div>
+                <div class="text-[11px] text-amber-200 mt-1">انقري لقلب البطاقة ↺</div>
+              </div>
+              <div class="flip-face flip-back luminous-card rounded-3xl p-4 flex items-center justify-center text-center">
+                <p class="font-cairo font-bold text-xs md:text-sm text-slate-800 leading-relaxed">تنفّذ أجهزة الحاسب التعليمات بدقة، لذلك إذا أُعطيت تعليمات خاطئة فستكون النتيجة خاطئة ولن يُنجز العمل بالشكل المطلوب.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Languages Comparison -->
+        <div class="glass-panel p-4 rounded-3xl space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-cairo font-black text-sm text-amber-300">🔍 قارني طباعة "Hello world!" في ٦ لغات برمجة مختلفة:</span>
+            <div class="flex flex-wrap gap-1.5" id="langTabs"></div>
+          </div>
+          <pre id="langCodeBox" class="font-code text-xs md:text-sm bg-slate-950/90 text-cyan-300 p-3.5 rounded-2xl border border-cyan-300/40 overflow-x-auto"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: VALUE OF SEEKING KNOWLEDGE -->
+    <section class="slide" data-title="قيمة طلب العلم">
+      <div class="max-w-4xl w-full">
+        <div class="glass-panel p-7 md:p-9 rounded-3xl border-2 border-amber-300/75 text-center space-y-5">
+          <div class="inline-block px-5 py-1.5 rounded-full bg-amber-400/25 border border-amber-300 font-cairo font-black text-sm text-amber-100">
+            ✨ قيمة طلب العلم
+          </div>
+          <div class="space-y-1">
+            <div class="font-cairo font-black text-3xl md:text-5xl text-amber-300 drop-shadow">
+              ﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾
+            </div>
+            <div class="text-xs md:text-sm text-amber-100 font-bold">(سورة طه: ١١٤)</div>
+          </div>
+          <div class="font-cairo font-black text-xl md:text-2xl text-cyan-200">كل سؤال، فرصة لزيادة العلم.</div>
+          <p class="text-sm md:text-lg text-slate-100 leading-relaxed max-w-2xl mx-auto">
+            نستحضر الدعاء بزيادة العلم، ونتحلى بالرغبة في التعلم. عندما لا نفهم تعليمة برمجية، نسأل ونجرّب بدلاً من التوقف.
+          </p>
+          <div class="pt-2 space-y-3">
+            <button onclick="toggleReveal('knowledgeAnswers')" class="btn-vibrant px-6 py-3 rounded-2xl font-cairo font-black text-sm md:text-base text-white cursor-pointer border border-white/30">
+              💭 كيف ستتصرفين إذا لم تفهمي خطوة في البرنامج؟ (انقري لعرض الأفكار)
+            </button>
+            <div id="knowledgeAnswers" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 text-right pt-2">
+              <div class="p-3.5 rounded-2xl bg-white/15 border border-cyan-300/50 text-xs md:text-sm font-bold text-white">١. أُعيد قراءة الخطوة بهدوء وأُجرّبها على الجهاز.</div>
+              <div class="p-3.5 rounded-2xl bg-white/15 border border-pink-300/50 text-xs md:text-sm font-bold text-white">٢. أسأل معلمتي أو أتناقش مع زميلاتي في المجموعة.</div>
+              <div class="p-3.5 rounded-2xl bg-white/15 border border-emerald-300/50 text-xs md:text-sm font-bold text-white">٣. أستفيد من الخطأ لأتقن الطريقة الصحيحة.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: ALGORITHM (CHEF PROGRAMMER GAME) -->
+    <section class="slide" data-title="الخوارزمية (لعبة الشيف المبرمج)">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1">
+          <span class="px-4 py-1 rounded-full bg-pink-500/35 border border-pink-200/50 text-pink-100 text-xs font-cairo font-bold">لعبة الشيف المبرمج (ص ١٢٣)</span>
+          <h2 class="font-cairo font-black text-2xl md:text-4xl text-white">🥞 الخوارزمية: إعداد الفطيرة المحلاة</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-3xl mx-auto">
+          <div class="glass-panel p-3 rounded-2xl text-center border border-emerald-300/60">
+            <div class="text-2xl">🥚🥛</div>
+            <div class="font-cairo font-black text-sm text-emerald-300">المدخلات</div>
+            <div class="text-xs text-slate-100">(المكونات)</div>
+          </div>
+          <div class="glass-panel p-3 rounded-2xl text-center border border-amber-300/60">
+            <div class="text-2xl">👩‍🍳⚙️</div>
+            <div class="font-cairo font-black text-sm text-amber-300">الخوارزمية</div>
+            <div class="text-xs text-slate-100">(إجراءات الطهي)</div>
+          </div>
+          <div class="glass-panel p-3 rounded-2xl text-center border border-pink-300/60">
+            <div class="text-2xl">🥞🍯</div>
+            <div class="font-cairo font-black text-sm text-pink-300">المخرجات</div>
+            <div class="text-xs text-slate-100">(فطيرة محلاة شهية)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="glass-panel p-5 rounded-3xl space-y-3">
+            <div class="font-cairo font-black text-sm text-amber-300">انقري على الخطوات بالترتيب الصحيح:</div>
+            <div id="chefSource" class="space-y-2.5"></div>
+          </div>
+          <div class="luminous-card p-5 rounded-3xl flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-cairo font-black text-sm text-purple-900">📋 خوارزمية الفطيرة المرتّبة:</span>
+                <button onclick="resetChefGame()" class="text-xs font-cairo font-bold text-rose-600 hover:underline cursor-pointer">↺ إعادة</button>
+              </div>
+              <div id="chefTarget" class="space-y-2 min-h-[150px]"></div>
+            </div>
+            <div id="chefFeedback" class="font-cairo font-black text-sm text-center min-h-[24px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: FLOWCHART SHAPE MATCHING LAB (5 SHAPES INCLUDING ARROWS) -->
+    <section class="slide" data-title="المخطط الانسيابي (مختبر المطابقة)">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1">
+          <span class="px-4 py-1 rounded-full bg-purple-500/35 border border-purple-200/50 text-purple-100 text-xs font-cairo font-bold">مختبر مطابقة الأشكال (ص ١٢٤–١٢٥)</span>
+          <h2 class="font-cairo font-black text-2xl md:text-3xl text-white">🔀 المخطط الانسيابي (Flowchart)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 glass-panel p-4 rounded-3xl space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-cairo font-black text-xs md:text-sm text-amber-300">انقري على الشكل ثم على وظيفته المطابقة (٥ أشكال):</span>
+              <button onclick="initShapeMatch()" class="text-xs text-cyan-200 hover:underline cursor-pointer">↺ إعادة</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div id="matchShapes" class="space-y-2"></div>
+              <div id="matchDefs" class="space-y-2"></div>
+            </div>
+            <div id="matchFeedback" class="text-center font-cairo font-black text-xs md:text-sm min-h-[20px]"></div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="luminous-card p-4 rounded-2xl space-y-1.5">
+              <div class="font-cairo font-black text-sm text-purple-900">🌟 قواعد رسم المخطط الانسيابي:</div>
+              <ul class="text-xs text-slate-700 font-bold space-y-1 list-disc pr-4">
+                <li>أن يحتوي على نقطة بداية ونقطة نهاية.</li>
+                <li>عدم تقاطع خطوط الأسهم التي تربط الإجراءات ببعض.</li>
+                <li>تضمين جميع الإجراءات في المخطط الانسيابي.</li>
+              </ul>
+            </div>
+            <div class="luminous-card p-4 rounded-2xl space-y-1.5">
+              <div class="font-cairo font-black text-sm text-cyan-900">🪜 مراحل إنشاء البرنامج الأربع:</div>
+              <ol class="text-xs text-slate-700 font-bold space-y-1 list-decimal pr-4">
+                <li>تحديد المشكلة.</li>
+                <li>كتابة الخطوات الخوارزمية بترتيب متسلسل.</li>
+                <li>رسم المخطط الانسيابي بناءً على الخوارزمية.</li>
+                <li>كتابة البرنامج بلغة البرمجة.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: VALUE OF COOPERATION -->
+    <section class="slide" data-title="قيمة التعاون">
+      <div class="max-w-4xl w-full">
+        <div class="glass-panel p-7 md:p-9 rounded-3xl border-2 border-emerald-300/75 text-center space-y-5">
+          <div class="inline-block px-5 py-1.5 rounded-full bg-emerald-400/25 border border-emerald-300 font-cairo font-black text-sm text-emerald-100">
+            🤝 قيمة التعاون
+          </div>
+          <div class="space-y-1">
+            <div class="font-cairo font-black text-3xl md:text-5xl text-emerald-300 drop-shadow">
+              ﴿ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ﴾
+            </div>
+            <div class="text-xs md:text-sm text-emerald-100 font-bold">(سورة المائدة: ٢)</div>
+          </div>
+          <div class="font-cairo font-black text-xl md:text-2xl text-amber-200">فكرة زميلتكِ، تكمل فكرتكِ.</div>
+          <p class="text-sm md:text-lg text-slate-100 leading-relaxed max-w-2xl mx-auto">
+            نتعاون في تعلم ما ينفع. في نشاط الفريق، نوزّع الأدوار، نستمع لبعضنا، ونساعد من تجد صعوبة دون أن نلغي مشاركتها.
+          </p>
+          <div class="pt-2 space-y-3">
+            <button onclick="toggleReveal('coopAnswers')" class="btn-emerald px-6 py-3 rounded-2xl font-cairo font-black text-sm md:text-base text-white cursor-pointer border border-white/30">
+              💬 ما مساعدة مفيدة يمكنكِ تقديمها لزميلتكِ دون حل المهمة بدلاً منها؟
+            </button>
+            <div id="coopAnswers" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 text-right pt-2">
+              <div class="p-3.5 rounded-2xl bg-white/15 border border-emerald-300/50 text-xs md:text-sm font-bold text-white">١. أشرح لها الفكرة بمثال مبسّط وأتركها تطبق بنفسها.</div>
+              <div class="p-3.5 rounded-2xl bg-white/15 border border-amber-300/50 text-xs md:text-sm font-bold text-white">٢. أساعدها في اكتشاف موضع الخطأ بسؤال موجّه.</div>
+              <div class="p-3.5 rounded-2xl bg-white/15 border border-cyan-300/50 text-xs md:text-sm font-bold text-white">٣. أشجّعها وأراجع معها خطوات الخوارزمية.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: SAUDI VISION 2030 & TUWAIQ + ROYAL PORTRAIT -->
+    <section class="slide" data-title="رؤية السعودية ٢٠٣٠ — مهارات اليوم لوطن الغد">
+      <div class="max-w-6xl w-full">
+        <div class="rounded-3xl p-5 md:p-6 bg-gradient-to-br from-emerald-950/95 via-emerald-900/90 to-slate-950/95 border-2 border-amber-400/75 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center relative overflow-hidden">
+          <!-- Royal Portrait Frame -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center space-y-2.5 z-10">
+            <div class="relative w-44 h-48 rounded-t-full rounded-b-3xl border-4 border-amber-300 bg-gradient-to-b from-emerald-900 to-emerald-950 shadow-2xl overflow-hidden flex flex-col items-center justify-center">
+              <img id="mbsImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mohammed_Bin_Salman_image.jpg?width=600" referrerpolicy="no-referrer" alt="سمو ولي العهد الأمير محمد بن سلمان" class="w-full h-full object-cover object-top" onerror="handleMbsFallback(this)" />
+              <div id="mbsFallback" class="hidden flex flex-col items-center justify-center p-3 text-center space-y-1.5">
+                <svg viewBox="0 0 80 56" class="w-16 h-12">
+                  <path d="M6 52 L26 18 L42 36 L56 12 L74 52 Z" fill="#fbbf24"/>
+                </svg>
+                <span class="font-cairo font-black text-xs text-amber-200">سمو ولي العهد<br/>الأمير محمد بن سلمان</span>
+              </div>
+            </div>
+            <blockquote class="p-2.5 rounded-2xl bg-black/35 border border-amber-300/50 font-cairo font-extrabold text-[11px] md:text-xs text-amber-200 leading-relaxed">
+              «همة السعوديين مثل جبل طويق، ولن تنكسر إلا إذا انهد هذا الجبل وتساوى بالأرض»
+            </blockquote>
+          </div>
+
+          <!-- Vision 2030 & Tuwaiq Content -->
+          <div class="lg:col-span-8 space-y-3 text-right z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 font-cairo font-black text-xs text-amber-200">
+              🇸🇦 رؤية السعودية ٢٠٣٠ · برنامج تنمية القدرات البشرية
+            </div>
+            <h2 class="font-cairo font-black text-2xl md:text-4xl text-white">مهارات اليوم، لوطن الغد</h2>
+            <div class="font-cairo font-black text-base md:text-xl text-emerald-300">بفكرة صغيرة، نساهم في مستقبل كبير.</div>
+            <p class="text-xs md:text-base text-slate-100 leading-relaxed">
+              يدعم برنامج تنمية القدرات البشرية ضمن رؤية السعودية ٢٠٣٠ تطوير المهارات والابتكار والتعلم المستمر. وتعلم البرمجة يساعدنا على التفكير في حلول نافعة لمجتمعنا.
+            </p>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="p-2.5 rounded-2xl bg-white/10 border border-emerald-300/40 text-center font-cairo font-bold text-xs text-emerald-200">📚 تطوير أساس تعليمي متين</div>
+              <div class="p-2.5 rounded-2xl bg-white/10 border border-amber-300/40 text-center font-cairo font-bold text-xs text-amber-200">🚀 الإعداد لسوق العمل المستقبلي</div>
+              <div class="p-2.5 rounded-2xl bg-white/10 border border-cyan-300/40 text-center font-cairo font-bold text-xs text-cyan-200">🌟 إتاحة فرص التعلّم مدى الحياة</div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <a href="https://www.vision2030.gov.sa/en/explore/programs/human-capability-development-program" target="_blank" rel="noopener noreferrer" class="btn-emerald px-4 py-2 rounded-xl font-cairo font-black text-xs md:text-sm text-white inline-flex items-center gap-1.5">
+                🌐 اقرأ عن برنامج تنمية القدرات البشرية ↗
+              </a>
+              <span class="text-[11px] text-amber-200/85 font-bold">الصورة: وكالة الأنباء السعودية · جبال طويق</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: LIVE PYCHARM SIMULATOR (RECTANGLE AREA p.126) -->
+    <section class="slide" data-title="محاكي PyCharm (مساحة المستطيل)">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1">
+          <span class="px-4 py-1 rounded-full bg-emerald-500/35 border border-emerald-200/50 text-emerald-100 text-xs font-cairo font-bold">هيا لنبرمج! تطبيق ص ١٢٦</span>
+          <h2 class="font-cairo font-black text-2xl md:text-3xl text-white">📐 محاكي PyCharm المباشر: حساب مساحة المستطيل</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-7 glass-panel p-4 rounded-3xl space-y-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="text-xs font-cairo font-bold text-cyan-200 flex items-center gap-1.5">
+                الطول (length):
+                <input id="rectLength" type="number" value="8" min="1" max="50" class="w-16 px-2 py-1 rounded-lg bg-slate-900 border border-cyan-400 text-center font-code text-white" />
+              </label>
+              <label class="text-xs font-cairo font-bold text-pink-200 flex items-center gap-1.5">
+                العرض (width):
+                <input id="rectWidth" type="number" value="5" min="1" max="50" class="w-16 px-2 py-1 rounded-lg bg-slate-900 border border-pink-400 text-center font-code text-white" />
+              </label>
+              <button onclick="runRectSimulation()" class="btn-emerald px-4 py-1.5 rounded-xl font-cairo font-black text-xs md:text-sm text-white cursor-pointer">
+                ▶ تشغيل خطوة بخطوة
+              </button>
+            </div>
+
+            <div id="rectCodeLines" class="font-code text-xs md:text-sm bg-[#141517] p-3.5 rounded-2xl border border-slate-700 space-y-1">
+              <div class="code-line px-2 py-1 rounded">print("لنحسب مساحة المستطيل")</div>
+              <div class="code-line px-2 py-1 rounded">length = int(input("اكتب طول المستطيل: "))</div>
+              <div class="code-line px-2 py-1 rounded">width = int(input("اكتب عرض المستطيل: "))</div>
+              <div class="code-line px-2 py-1 rounded">area = length * width</div>
+              <div class="code-line px-2 py-1 rounded">print("مساحة المستطيل هي:", area)</div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-black/80 border border-emerald-500/40 min-h-[72px]">
+              <div class="font-cairo font-bold text-[11px] text-emerald-300 mb-1">المخرجات (Console):</div>
+              <div id="rectConsole" class="font-cairo text-xs md:text-sm font-bold text-slate-300 space-y-0.5">اضغطي «تشغيل خطوة بخطوة» لتتبع تنفيذ الكود...</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 luminous-card p-5 rounded-3xl flex flex-col items-center justify-center space-y-4">
+            <div class="font-cairo font-black text-sm text-purple-900">المعاينة البصرية الفورية للمستطيل</div>
+            <div class="w-full h-44 bg-slate-100 rounded-2xl border-2 border-dashed border-slate-300 flex items-center justify-center p-4">
+              <div id="visualRect" class="rounded-xl bg-gradient-to-br from-purple-600 via-pink-500 to-cyan-500 text-white font-cairo font-black text-sm flex items-center justify-center shadow-lg transition-all duration-500" style="width:140px; height:90px;">
+                المساحة = ٤٠
+              </div>
+            </div>
+            <div class="text-xs font-cairo font-bold text-slate-600">المعادلة: المساحة = الطول × العرض (Area = Length × Width)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: TEXTBOOK EXERCISE 1 (p.127) -->
+    <section class="slide" data-title="تدريب ١ (ص ١٢٧)">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1">
+          <span class="px-4 py-1 rounded-full bg-cyan-500/35 border border-cyan-200/50 text-cyan-100 text-xs font-cairo font-bold">لنطبّق معاً · تدريب ١ (ص ١٢٧)</span>
+          <h2 class="font-cairo font-black text-2xl md:text-3xl text-white">ترتيب خوارزمية حساب متوسط رقمين</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-6 glass-panel p-5 rounded-3xl space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-cairo font-black text-sm text-amber-300">انقري على الخطوات بالترتيب الصحيح (١ - ٢ - ٣):</span>
+              <button onclick="resetEx1()" class="text-xs text-cyan-200 hover:underline cursor-pointer">↺ إعادة</button>
+            </div>
+            <div id="ex1Source" class="space-y-2.5"></div>
+            <div id="ex1Feedback" class="font-cairo font-black text-sm text-center min-h-[24px] pt-1"></div>
+          </div>
+
+          <div class="lg:col-span-6 luminous-card p-5 rounded-3xl flex flex-col items-center justify-center">
+            <div class="font-cairo font-black text-sm text-purple-900 mb-2">المخطط الانسيابي التلقائي:</div>
+            <div id="ex1Flowchart" class="w-full flex flex-col items-center justify-center min-h-[245px] text-slate-400 font-cairo font-bold text-sm text-center">
+              رتّبي الخطوات بنجاح ليرسم المخطط الانسيابي نفسه تلقائياً ✨
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: TEXTBOOK EXERCISE 2 (GROUP TASK WITH TIMER p.128) -->
+    <section class="slide" data-title="تدريب ٢ (ص ١٢٨)">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1">
+          <span class="px-4 py-1 rounded-full bg-amber-500/35 border border-amber-200/50 text-amber-100 text-xs font-cairo font-bold">لنطبّق معاً · تدريب ٢ — مهمة جماعية بمؤقّت (ص ١٢٨)</span>
+          <h2 class="font-cairo font-black text-2xl md:text-3xl text-white">المخطط الانسيابي لحساب متوسط ثلاث درجات</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 glass-panel p-5 rounded-3xl space-y-4">
+            <div class="font-cairo font-black text-base text-cyan-200">المطلوب مع مجموعتكِ:</div>
+            <ol class="space-y-2 text-sm font-cairo font-bold text-white list-decimal pr-5">
+              <li>أدخل درجاتك في ثلاث مواد.</li>
+              <li>احسب المجموع.</li>
+              <li>احسب المتوسط بقسمة المجموع على ٣.</li>
+              <li>اطبع النتيجة على الشاشة.</li>
+            </ol>
+            <div class="p-4 rounded-2xl bg-slate-950/70 border border-amber-300/60 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-amber-200 font-cairo font-bold">مؤقّت المهمة الجماعية (دقيقتان)</div>
+                <div id="ex2TimerText" class="font-code text-2xl font-black text-amber-300">02:00</div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="toggleEx2Timer()" id="ex2TimerBtn" class="btn-emerald px-4 py-2 rounded-xl font-cairo font-black text-xs text-white cursor-pointer">▶ ابدأي</button>
+                <button onclick="resetEx2Timer()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white cursor-pointer">↺</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 luminous-card p-5 rounded-3xl flex flex-col items-center justify-between space-y-3">
+            <button onclick="toggleReveal('ex2ModelSvg')" class="btn-vibrant px-5 py-2.5 rounded-2xl font-cairo font-black text-sm text-white cursor-pointer">
+              👁️ إظهار الحل النموذجي بـ SVG
+            </button>
+            <div id="ex2ModelSvg" class="hidden w-full flex justify-center">
+              <svg viewBox="0 0 260 310" class="w-56 h-auto">
+                <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker></defs>
+                <rect x="75" y="6" width="110" height="32" rx="16" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+                <text x="130" y="27" text-anchor="middle" font-family="Cairo" font-size="13" font-weight="800" fill="#1e1b4b">البداية</text>
+                <line x1="130" y1="38" x2="130" y2="56" stroke="#475569" stroke-width="2" marker-end="url(#arr2)"/>
+                <polygon points="45,58 235,58 215,94 25,94" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+                <text x="130" y="81" text-anchor="middle" font-family="Cairo" font-size="12" font-weight="800" fill="#064e3b">أدخل درجاتك في ثلاث مواد</text>
+                <line x1="130" y1="94" x2="130" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#arr2)"/>
+                <rect x="45" y="114" width="170" height="34" rx="6" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+                <text x="130" y="136" text-anchor="middle" font-family="Cairo" font-size="12" font-weight="800" fill="#7c2d12">احسب المجموع</text>
+                <line x1="130" y1="148" x2="130" y2="166" stroke="#475569" stroke-width="2" marker-end="url(#arr2)"/>
+                <rect x="30" y="168" width="200" height="34" rx="6" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+                <text x="130" y="190" text-anchor="middle" font-family="Cairo" font-size="12" font-weight="800" fill="#7c2d12">احسب المتوسط = المجموع ÷ ٣</text>
+                <line x1="130" y1="202" x2="130" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#arr2)"/>
+                <polygon points="50,222 230,222 210,256 30,256" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+                <text x="130" y="244" text-anchor="middle" font-family="Cairo" font-size="12" font-weight="800" fill="#064e3b">اطبع النتيجة على الشاشة</text>
+                <line x1="130" y1="256" x2="130" y2="272" stroke="#475569" stroke-width="2" marker-end="url(#arr2)"/>
+                <rect x="75" y="274" width="110" height="30" rx="15" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+                <text x="130" y="294" text-anchor="middle" font-family="Cairo" font-size="13" font-weight="800" fill="#1e1b4b">النهاية</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: HOMEWORK EX 3 (p.129) & TRAFFIC LIGHT EXIT TICKET -->
+    <section class="slide" data-title="الواجب المنزلي والتقويم الختامي">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1">
+          <span class="px-4 py-1 rounded-full bg-rose-500/40 border border-rose-200/60 text-white text-xs md:text-sm font-cairo font-black">الواجب المنزلي 📝 · تدريب ٣ (ص ١٢٩) والتقويم الختامي</span>
+          <h2 class="font-cairo font-black text-2xl md:text-3xl text-white">تحويل الكيلومترات إلى أميال (الميل = 1.61 كم)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 glass-panel p-4 rounded-3xl space-y-2 text-center">
+            <div class="font-cairo font-black text-sm text-rose-200">المخطط غير المرتب في الكتاب:</div>
+            <div class="space-y-1.5 text-xs font-cairo font-bold">
+              <div class="p-2 rounded-xl bg-emerald-500/30 border border-emerald-300/60">عرض النتيجة</div>
+              <div class="text-slate-300">↓</div>
+              <div class="p-2 rounded-xl bg-amber-500/30 border border-amber-300/60">الأميال = الكيلومترات / 1.61</div>
+              <div class="text-slate-300">↓</div>
+              <div class="p-2 rounded-full bg-purple-500/30 border border-purple-300/60">البداية</div>
+              <div class="text-slate-300">↓</div>
+              <div class="p-2 rounded-xl bg-emerald-500/30 border border-emerald-300/60">احصل على عدد (الكيلومترات)</div>
+              <div class="text-slate-300">↓</div>
+              <div class="p-2 rounded-full bg-purple-500/30 border border-purple-300/60">النهاية</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="luminous-card p-4 rounded-3xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-cairo font-black text-sm text-indigo-950">📝 مساحة التحقق</span>
+                <button onclick="toggleReveal('hwTeacherSolution')" class="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-cairo font-black text-xs cursor-pointer">
+                  🔐 حل المعلمة فقط
+                </button>
+              </div>
+              <div id="hwTeacherSolution" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 items-center pt-1">
+                <ol class="space-y-1.5 text-xs font-cairo font-bold text-slate-800 list-decimal pr-5">
+                  <li>البداية.</li>
+                  <li>احصل على عدد (الكيلومترات).</li>
+                  <li>الأميال = الكيلومترات / 1.61.</li>
+                  <li>عرض النتيجة.</li>
+                  <li>النهاية.</li>
+                </ol>
+                <div class="flex justify-center">
+                  <svg viewBox="0 0 220 230" class="w-44 h-auto">
+                    <rect x="60" y="4" width="100" height="26" rx="13" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="110" y="21" text-anchor="middle" font-family="Cairo" font-size="11" font-weight="800" fill="#1e1b4b">البداية</text>
+                    <line x1="110" y1="30" x2="110" y2="44" stroke="#475569" stroke-width="2"/>
+                    <polygon points="30,44 200,44 185,74 15,74" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+                    <text x="110" y="63" text-anchor="middle" font-family="Cairo" font-size="10.5" font-weight="800" fill="#064e3b">احصل على الكيلومترات</text>
+                    <line x1="110" y1="74" x2="110" y2="88" stroke="#475569" stroke-width="2"/>
+                    <rect x="20" y="88" width="180" height="30" rx="6" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+                    <text x="110" y="107" text-anchor="middle" font-family="Cairo" font-size="10.5" font-weight="800" fill="#7c2d12">الأميال = الكيلومترات / 1.61</text>
+                    <line x1="110" y1="118" x2="110" y2="132" stroke="#475569" stroke-width="2"/>
+                    <polygon points="40,132 190,132 175,162 25,162" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+                    <text x="110" y="151" text-anchor="middle" font-family="Cairo" font-size="10.5" font-weight="800" fill="#064e3b">عرض النتيجة</text>
+                    <line x1="110" y1="162" x2="110" y2="176" stroke="#475569" stroke-width="2"/>
+                    <rect x="60" y="176" width="100" height="26" rx="13" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="110" y="193" text-anchor="middle" font-family="Cairo" font-size="11" font-weight="800" fill="#1e1b4b">النهاية</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Traffic Light Exit Ticket -->
+            <div class="glass-panel p-4 rounded-3xl space-y-2.5">
+              <div class="font-cairo font-black text-sm text-amber-300">🚦 تذكرة الخروج — إشارة المرور (قيّمي فهمكِ للدرس):</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="voteTraffic('green')" class="p-2.5 rounded-2xl bg-emerald-600/85 hover:bg-emerald-500 text-xs font-cairo font-black text-white cursor-pointer">🟢 أخضر: أتقنتُ الدرس (<span id="tfGreen">0</span>)</button>
+                <button onclick="voteTraffic('yellow')" class="p-2.5 rounded-2xl bg-amber-400/90 hover:bg-amber-300 text-xs font-cairo font-black text-slate-950 cursor-pointer">🟡 أصفر: أحتاج مراجعة (<span id="tfYellow">0</span>)</button>
+                <button onclick="voteTraffic('red')" class="p-2.5 rounded-2xl bg-rose-600/85 hover:bg-rose-500 text-xs font-cairo font-black text-white cursor-pointer">🔴 أحمر: أحتاج مساعدة (<span id="tfRed">0</span>)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: STUDENT CHALLENGES BOARD (FOR NEXT CLASS) -->
+    <section class="slide" data-title="أبرز التحديات للحصة القادمة">
+      <div class="max-w-6xl w-full space-y-4">
+        <div class="text-center space-y-1.5">
+          <h2 class="font-cairo font-black text-2xl md:text-4xl text-white">أبرز التحديات التي واجهتكِ اليوم</h2>
+          <div class="inline-block px-5 py-1.5 rounded-full bg-amber-400/30 border border-amber-300/70 font-cairo font-extrabold text-xs md:text-sm text-amber-100">
+            ✨ لنناقشها معاً في الحصة القادمة بإذن الله!
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-7 luminous-card p-5 rounded-3xl space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-cairo font-black text-sm text-purple-900">📌 انقري على التحدي للتصويت:</span>
+              <span id="challengesCount" class="px-3 py-1 rounded-full bg-purple-100 text-purple-900 font-cairo font-extrabold text-xs">0 مشاركة</span>
+            </div>
+            <div id="challengesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div class="lg:col-span-5 luminous-card p-5 rounded-3xl flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="font-cairo font-black text-sm text-indigo-950">✍️ أضيفي تحدياً جديداً</div>
+              <input id="customChalInput" type="text" placeholder="اكتبي التحدي الذي واجهكِ اليوم..." class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-purple-300 text-sm font-cairo font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+              <div class="flex gap-2">
+                <input id="customChalAuthor" type="text" placeholder="اسم الطالبة أو المجموعة (اختياري)" class="flex-1 px-3 py-2 rounded-xl bg-slate-100 border border-cyan-300 text-xs font-cairo font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <button onclick="addCustomChallenge()" class="btn-vibrant px-4 py-2 rounded-xl font-cairo font-black text-xs text-white cursor-pointer shrink-0">+ تثبيت</button>
+              </div>
+            </div>
+
+            <div id="customChalBoard" class="space-y-2 max-h-36 overflow-y-auto"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+              <button onclick="copyChallenges()" class="btn-emerald px-3.5 py-2 rounded-xl font-cairo font-extrabold text-xs text-white cursor-pointer">📋 نسخ الملخص</button>
+              <button onclick="clearChallenges()" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-cairo font-extrabold text-xs cursor-pointer">🗑️ مسح اللوحة</button>
+            </div>
+            <div id="chalStatus" class="text-center font-cairo font-extrabold text-xs text-emerald-700 min-h-[16px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: CELEBRATORY CLOSING & PODIUM -->
+    <section class="slide" data-title="الختام الاحتفالي">
+      <div class="max-w-5xl w-full text-center space-y-5">
+        <div class="flex items-center justify-center gap-5">
+          <div class="float-slow w-16 h-16 md:w-20 md:h-20 rounded-3xl glass-panel border-2 border-cyan-300/80 flex items-center justify-center text-4xl">🐍</div>
+          <div class="text-5xl animate-bounce">🏆</div>
+          <div class="float-slow w-16 h-16 md:w-20 md:h-20 rounded-3xl glass-panel border-2 border-emerald-300/80 flex items-center justify-center font-code font-black text-2xl text-emerald-300" style="animation-delay:0.5s;">PC</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <h2 class="font-cairo font-black text-3xl sm:text-5xl bg-gradient-to-l from-amber-200 via-pink-200 to-cyan-200 bg-clip-text text-transparent">
+            أبدعتن يا مبرمجات المستقبل! 🐍✨
+          </h2>
+          <p class="font-cairo font-bold text-sm sm:text-lg text-cyan-100">
+            نلتقي في الحصة القادمة لنناقش تحدياتكنّ ونواصل رحلة الإبداع في بايثون
+          </p>
+        </div>
+
+        <div class="luminous-card p-5 rounded-3xl space-y-3">
+          <div class="font-cairo font-black text-base md:text-lg text-purple-900">🌟 منصة تتويج الفرق — نجوم اليوم</div>
+          <div id="closingPodium" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-1">
+          <div class="glass-panel px-6 py-3 rounded-2xl border border-amber-300/60 font-cairo font-black text-xs sm:text-sm md:text-base text-amber-200">
+            👩‍🏫 معلمة المادة: أ. يارا الغامدي · الصف الأول المتوسط
+          </div>
+          <button onclick="goToSlide(0)" class="btn-vibrant px-6 py-3 rounded-2xl font-cairo font-black text-sm text-white cursor-pointer border border-white/40">
+            العودة إلى البداية ↺
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 h-14 px-4 glass-footer flex items-center justify-between gap-3">
+    <button onclick="prevSlide()" class="px-4 py-1.5 rounded-xl bg-white/15 hover:bg-white/30 border border-white/25 font-cairo font-black text-xs md:text-sm text-white cursor-pointer">
+      → السابق
+    </button>
+
+    <div class="flex-1 flex flex-col items-center gap-1 max-w-2xl">
+      <div class="flex items-center gap-2 text-xs font-code font-bold text-cyan-200">
+        <span id="slideCounter">1 / 18</span>
+        <span class="text-white/40">|</span>
+        <span id="slideTitleLabel" class="font-cairo text-amber-200 truncate max-w-[180px] sm:max-w-xs">شاشة البداية الإبداعية</span>
+      </div>
+      <div id="progressDots" class="flex items-center justify-center gap-1 flex-wrap"></div>
+    </div>
+
+    <button onclick="nextSlide()" class="btn-cyan px-4 py-1.5 rounded-xl font-cairo font-black text-xs md:text-sm text-white cursor-pointer">
+      التالي ←
+    </button>
+  </footer>
+
+  <!-- ==================== MODALS & BLACKOUT ==================== -->
+  <div id="overviewModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBg(event,'overviewModal')">
+    <div class="luminous-card max-w-4xl w-full max-h-[82vh] overflow-y-auto p-6 rounded-3xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cairo font-black text-lg text-purple-900">⊞ نظرة عامة على شرائح الدرس (١٨ شريحة)</h3>
+        <button onclick="closeModal('overviewModal')" class="text-slate-500 hover:text-slate-900 text-xl font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="overviewGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <div id="teamsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBg(event,'teamsModal')">
+    <div class="luminous-card max-w-md w-full p-5 rounded-3xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cairo font-black text-lg text-purple-900">⭐ نجوم المجموعات</h3>
+        <button onclick="closeModal('teamsModal')" class="text-slate-500 hover:text-slate-900 text-xl font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="mobileTeamsList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <div id="blackoutScreen" onclick="toggleBlackout()" class="hidden fixed inset-0 z-50 bg-black flex flex-col items-center justify-center text-center cursor-pointer space-y-3">
+    <div class="text-5xl">🌙</div>
+    <div class="font-cairo font-bold text-slate-400 text-sm">شاشة التركيز الصفي — انقري في أي مكان أو اضغطي B للعودة</div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    /* ---------- SOUND EFFECTS ---------- */
+    function playSfx(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.08);
+        } else if (type === 'success') {
+          osc.frequency.setValueAtTime(587, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.16);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.18);
+        } else if (type === 'fanfare') {
+          [523, 659, 784, 1046].forEach((f, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(f, now + idx * 0.08);
+            g.gain.setValueAtTime(0.07, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.25);
+          });
+        }
+      } catch (e) {}
+    }
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    /* ---------- NAVIGATION ---------- */
+    function buildNavUI() {
+      const dots = document.getElementById('progressDots');
+      const grid = document.getElementById('overviewGrid');
+      dots.innerHTML = ''; grid.innerHTML = '';
+      slides.forEach((s, i) => {
+        const dot = document.createElement('button');
+        dot.title = `${i + 1}. ${s.dataset.title}`;
+        dot.className = 'h-2 rounded-full transition-all cursor-pointer ' + (i === 0 ? 'w-6 bg-amber-300' : 'w-2 bg-white/35 hover:bg-white/75');
+        dot.onclick = () => goToSlide(i);
+        dots.appendChild(dot);
+
+        const card = document.createElement('button');
+        card.className = 'p-3 rounded-2xl bg-slate-100 hover:bg-purple-100 border-2 border-slate-200 hover:border-purple-500 text-right transition cursor-pointer';
+        card.innerHTML = `<div class="font-code text-xs font-black text-purple-700">#${i + 1}</div><div class="font-cairo font-bold text-xs text-slate-800 mt-0.5">${s.dataset.title}</div>`;
+        card.onclick = () => { goToSlide(i); closeModal('overviewModal'); };
+        grid.appendChild(card);
+      });
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+      document.getElementById('slideTitleLabel').textContent = slides[currentSlide].dataset.title || '';
+      Array.from(document.getElementById('progressDots').children).forEach((d, i) => {
+        d.className = 'h-2 rounded-full transition-all cursor-pointer ' + (i === currentSlide ? 'w-6 bg-amber-300' : 'w-2 bg-white/35 hover:bg-white/75');
+      });
+      if (currentSlide === slides.length - 1) {
+        renderClosingPodium();
+        playSfx('fanfare');
+        launchConfetti(85);
+      } else {
+        playSfx('click');
+      }
+    }
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowLeft' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); prevSlide(); }
+      else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      else if (e.key.toLowerCase() === 'b') toggleBlackout();
+      else if (e.key.toLowerCase() === 'g') openModal('overviewModal');
+      else if (e.key === 'Escape') {
+        closeModal('overviewModal'); closeModal('teamsModal');
+        document.getElementById('blackoutScreen').classList.add('hidden');
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+    function toggleBlackout() { document.getElementById('blackoutScreen').classList.toggle('hidden'); }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); playSfx('click'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+    function toggleReveal(id) { document.getElementById(id).classList.toggle('hidden'); playSfx('click'); }
+
+    /* ---------- TEAMS STARS COUNTER ---------- */
+    let teams = [
+      { name: 'فريق الإبداع', stars: 0 },
+      { name: 'فريق الذكاء', stars: 0 },
+      { name: 'فريق التميز', stars: 0 },
+      { name: 'فريق الريادة', stars: 0 }
+    ];
+    function loadTeams() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('lesson1TeamsV3'));
+        if (Array.isArray(saved) && saved.length === 4) teams = saved;
+      } catch (e) {}
+      renderTeams();
+    }
+    function saveTeams() { try { localStorage.setItem('lesson1TeamsV3', JSON.stringify(teams)); } catch (e) {} }
+    function renderTeams() {
+      const hud = document.getElementById('hudTeams');
+      const mob = document.getElementById('mobileTeamsList');
+      hud.innerHTML = ''; mob.innerHTML = '';
+      teams.forEach((t, i) => {
+        const pill = document.createElement('div');
+        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/15 border border-white/20 text-[11px] font-cairo font-bold';
+        pill.innerHTML = `<span class="text-white">${t.name}</span>
+          <button onclick="changeStar(${i},-1)" class="w-4 h-4 rounded bg-rose-500/80 hover:bg-rose-500 text-white leading-none cursor-pointer">-</button>
+          <span class="font-code text-amber-300 min-w-[20px] text-center">${t.stars}⭐</span>
+          <button onclick="changeStar(${i},1)" class="w-4 h-4 rounded bg-emerald-500/85 hover:bg-emerald-500 text-white leading-none cursor-pointer">+</button>`;
+        hud.appendChild(pill);
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between p-3 rounded-2xl bg-slate-100 border border-slate-200 font-cairo font-bold text-sm';
+        row.innerHTML = `<span>${t.name}</span>
+          <div class="flex items-center gap-2">
+            <button onclick="changeStar(${i},-1)" class="w-7 h-7 rounded-lg bg-rose-500 text-white cursor-pointer">-</button>
+            <span class="font-code font-black text-amber-600">${t.stars} ⭐</span>
+            <button onclick="changeStar(${i},1)" class="w-7 h-7 rounded-lg bg-emerald-500 text-white cursor-pointer">+</button>
+          </div>`;
+        mob.appendChild(row);
+      });
+      renderClosingPodium();
+    }
+    function changeStar(i, delta) {
+      teams[i].stars = Math.max(0, teams[i].stars + delta);
+      saveTeams(); renderTeams();
+      if (delta > 0) { playSfx('success'); launchConfetti(28); } else playSfx('click');
+    }
+    function renderClosingPodium() {
+      const pod = document.getElementById('closingPodium');
+      if (!pod) return;
+      const sorted = [...teams].sort((a, b) => b.stars - a.stars);
+      const medals = ['🥇', '🥈', '🥉', '🌟'];
+      pod.innerHTML = '';
+      sorted.forEach((t, idx) => {
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border-2 ${idx === 0 ? 'bg-amber-50 border-amber-400 shadow-md' : 'bg-slate-50 border-slate-200'} space-y-1`;
+        card.innerHTML = `<div class="text-3xl">${medals[idx]}</div>
+          <div class="font-cairo font-black text-sm text-indigo-950">${t.name}</div>
+          <div class="font-code font-black text-xl text-amber-600">${t.stars} ⭐</div>`;
+        pod.appendChild(card);
+      });
+    }
+
+    /* ---------- QUICK HUD TIMER ---------- */
+    let hudSec = 60, hudDefault = 60, hudInt = null;
+    function updateHudTimer() {
+      const m = String(Math.floor(hudSec / 60)).padStart(2, '0');
+      const s = String(hudSec % 60).padStart(2, '0');
+      document.getElementById('hudTimerDisplay').textContent = `${m}:${s}`;
+    }
+    function setHudTimer(sec) {
+      clearInterval(hudInt); hudInt = null; hudSec = sec; hudDefault = sec;
+      document.getElementById('hudTimerBtn').textContent = '▶';
+      updateHudTimer(); playSfx('click');
+    }
+    function resetHudTimer() { setHudTimer(hudDefault); }
+    function toggleHudTimer() {
+      if (hudInt) {
+        clearInterval(hudInt); hudInt = null;
+        document.getElementById('hudTimerBtn').textContent = '▶';
+      } else {
+        document.getElementById('hudTimerBtn').textContent = '⏸';
+        hudInt = setInterval(() => {
+          if (hudSec > 0) { hudSec--; updateHudTimer(); }
+          else { clearInterval(hudInt); hudInt = null; document.getElementById('hudTimerBtn').textContent = '▶'; playSfx('fanfare'); }
+        }, 1000);
+      }
+    }
+
+    /* ---------- SLIDE 2: VIDEO & CINEMATIC INTRO ---------- */
+    const introVideoEl = document.getElementById('introVideoEl');
+    introVideoEl.addEventListener('error', () => { document.getElementById('cinemaFallback').classList.remove('hidden'); }, true);
+    setTimeout(() => { if (introVideoEl.readyState === 0) document.getElementById('cinemaFallback').classList.remove('hidden'); }, 800);
+
+    function handleLocalVideo(e) {
+      const file = e.target.files[0]; if (!file) return;
+      stopCinematicIntro();
+      introVideoEl.src = URL.createObjectURL(file);
+      document.getElementById('cinemaFallback').classList.add('hidden');
+      introVideoEl.play().catch(() => {});
+      playSfx('success');
+    }
+
+    let cineInt = null;
+    const cineScenes = [
+      { vis: '<div class="text-7xl float-slow">💡✨</div>', txt: 'وراء كل برنامج.. فكرة ذكية!' },
+      { vis: '<div class="text-7xl float-slow">🤔💻</div>', txt: 'هل تساءلتِ كيف يفكر الحاسب؟' },
+      { vis: '<div class="flex items-center gap-2 text-xs md:text-base font-cairo font-black"><span class="px-4 py-2 rounded-full bg-purple-600 border-2 border-amber-300">البداية</span><span class="text-2xl text-amber-300">←</span><span class="px-4 py-2 rounded-xl bg-emerald-600 border-2 border-cyan-300">المدخلات</span><span class="text-2xl text-amber-300">←</span><span class="px-4 py-2 rounded-xl bg-pink-600 border-2 border-amber-300">الخوارزمية</span></div>', txt: 'خطوات مرتبة تحوّل الفكرة إلى حل ذكي!' },
+      { vis: '<div class="flex flex-col items-center gap-2"><div class="text-6xl float-slow">🐍</div><div class="font-code px-4 py-2 rounded-xl bg-slate-950/90 border border-cyan-300 text-cyan-300 text-xs md:text-sm">print("مرحباً بكم في عالم البرمجة!")</div></div>', txt: 'لغة بايثون' },
+      { vis: '<div class="text-7xl float-slow">🚀🎉</div>', txt: 'البرنامج: رحلتنا تبدأ الآن!' }
+    ];
+    function playCinematicIntro() {
+      introVideoEl.pause();
+      document.getElementById('cinematicPlayer').classList.remove('hidden');
+      let i = 0;
+      const show = () => {
+        document.getElementById('cineVisual').innerHTML = cineScenes[i].vis;
+        document.getElementById('cineText').textContent = cineScenes[i].txt;
+        document.getElementById('cineBar').style.width = `${((i + 1) / cineScenes.length) * 100}%`;
+        playSfx('click');
+      };
+      show(); clearInterval(cineInt);
+      cineInt = setInterval(() => {
+        i++;
+        if (i >= cineScenes.length) { clearInterval(cineInt); playSfx('fanfare'); launchConfetti(50); }
+        else show();
+      }, 2100);
+    }
+    function stopCinematicIntro() {
+      clearInterval(cineInt);
+      document.getElementById('cinematicPlayer').classList.add('hidden');
+    }
+
+    /* ---------- SLIDE 3: RULES ---------- */
+    const rulesData = [
+      { icon: '✋', title: 'الاستئذان والمشاركة', desc: 'أرفع يدي بهدوء قبل التحدث، وأستمع لزميلتي حتى تُنهي فكرتها.', color: 'from-purple-600/60 to-indigo-600/60' },
+      { icon: '🎯', title: 'التركيز والانضباط', desc: 'أتابع شرح المعلمة وألتزم بالخطوات المطلوبة على جهازي فقط.', color: 'from-cyan-600/60 to-blue-600/60' },
+      { icon: '🤝', title: 'التعاون الإيجابي', desc: 'أشارك مجموعتي في الحل وتوزيع الأدوار دون أن أعمل عنها.', color: 'from-emerald-600/60 to-teal-600/60' },
+      { icon: '💡', title: 'ثقافة التعلّم', desc: 'الخطأ خطوة نحو الإتقان، فأحترم محاولات زميلاتي وأشجّعهن.', color: 'from-amber-500/60 to-orange-600/60' },
+      { icon: '⏱️', title: 'الوقت والالتزام', desc: 'أبدأ النشاط وأُنهيه مع المؤقّت الصفي بتركيز وهمّة.', color: 'from-pink-600/60 to-rose-600/60' },
+      { icon: '💻', title: 'أمانة المعمل', desc: 'أحافظ على جهازي ومكاني نظيفاً ومرتباً حتى نهاية الحصة.', color: 'from-violet-600/60 to-fuchsia-600/60' }
+    ];
+    let rulesChecked = new Set();
+    function initRules() {
+      const grid = document.getElementById('rulesGrid');
+      grid.innerHTML = '';
+      rulesData.forEach((r, i) => {
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-3xl bg-gradient-to-br ${r.color} border-2 border-white/25 cursor-pointer transition-all hover:scale-[1.02] flex items-start gap-3 shadow-lg`;
+        card.innerHTML = `<div class="text-3xl shrink-0">${r.icon}</div>
+          <div class="flex-1 text-right">
+            <div class="font-cairo font-black text-base text-white flex items-center justify-between">
+              <span>${r.title}</span><span class="rule-check text-emerald-300 opacity-30">✔</span>
+            </div>
+            <p class="text-xs md:text-sm text-slate-100 mt-1 leading-relaxed">${r.desc}</p>
+          </div>`;
+        card.onclick = () => {
+          if (rulesChecked.has(i)) { rulesChecked.delete(i); card.classList.remove('border-emerald-300', 'ring-2', 'ring-emerald-300/70'); card.querySelector('.rule-check').classList.add('opacity-30'); }
+          else { rulesChecked.add(i); card.classList.add('border-emerald-300', 'ring-2', 'ring-emerald-300/70'); card.querySelector('.rule-check').classList.remove('opacity-30'); playSfx('success'); }
+          document.getElementById('rulesProgress').textContent = rulesChecked.size === 6 ? '🌟 رائع! تم تفعيل جميع قوانين صفنا لهذا اليوم!' : `تم تفعيل ${rulesChecked.size} من ٦ قوانين`;
+          if (rulesChecked.size === 6) launchConfetti(35);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    /* ---------- SLIDE 5: PYCHARM TOUR ---------- */
+    const pycharmTips = {
+      menu: '① شريط القوائم: لإنشاء المشاريع الجديدة، الحفظ، وضبط إعدادات بيئة PyCharm.',
+      project: '② نافذة المشروع: تعرض جميع مجلدات وملفات بايثون (.py) الخاصة بمشروعكِ.',
+      editor: '③ محرر الأكواد: المساحة الذكية لكتابة التعليمات البرمجية مع تلوين تلقائي واكتشاف للأخطاء.',
+      run: '④ زر التشغيل الأخضر (Run): ينفّذ المقطع البرمجي فوراً ويعرض نتيجته في الأسفل.',
+      console: '⑤ نافذة المخرجات (Console): تظهر فيها نتائج البرنامج والرسائل المطبوعة.'
+    };
+    function showPyCharmTip(key) { document.getElementById('pycharmTipBox').textContent = pycharmTips[key]; playSfx('click'); }
+    function runPyCharmDemo() {
+      document.getElementById('pycharmConsole').innerHTML = '<span class="text-emerald-400">مرحباً بكِ في عالم بايثون! 🐍✨</span><div class="font-code text-[10px] text-slate-500 mt-1">Process finished with exit code 0</div>';
+      playSfx('success');
+    }
+
+    /* ---------- SLIDE 6: BINARY SWITCHES & MORNING ROUTINE ---------- */
+    let bits = [0, 0, 0, 0];
+    function initBits() {
+      const wrap = document.getElementById('bitSwitches');
+      wrap.innerHTML = '';
+      const weights = [8, 4, 2, 1];
+      bits.forEach((b, i) => {
+        const btn = document.createElement('button');
+        btn.className = `p-4 rounded-2xl border-2 font-code text-2xl font-black transition cursor-pointer ${b ? 'bg-cyan-500/45 border-cyan-200 text-amber-200 shadow-lg' : 'bg-slate-950/65 border-white/20 text-slate-400'}`;
+        btn.innerHTML = `<div>${b}</div><div class="text-[10px] font-cairo text-slate-200 mt-1">قيمة ${weights[i]}</div>`;
+        btn.onclick = () => {
+          bits[i] = bits[i] ? 0 : 1;
+          initBits();
+          const val = bits.reduce((acc, v, idx) => acc + v * weights[idx], 0);
+          document.getElementById('binaryDecimalOut').textContent = `القيمة العشرية: ${val}`;
+          playSfx('click');
+        };
+        wrap.appendChild(btn);
+      });
+    }
+    const morningList = ['١. استيقظي', '٢. توضئي للصلاة', '٣. أدّي الصلاة', '٤. تناولي فطوركِ', '٥. اذهبي إلى المدرسة'];
+    function initMorning() {
+      const box = document.getElementById('morningSteps');
+      box.innerHTML = '';
+      morningList.forEach(step => {
+        const s = document.createElement('button');
+        s.className = 'px-3 py-1.5 rounded-xl bg-white/15 hover:bg-emerald-500/50 border border-white/25 text-xs font-cairo font-bold text-white cursor-pointer transition';
+        s.textContent = step;
+        s.onclick = () => { s.classList.toggle('bg-emerald-600'); s.classList.toggle('border-emerald-300'); playSfx('success'); };
+        box.appendChild(s);
+      });
+    }
+
+    /* ---------- SLIDE 7: 6 LANGUAGES COMPARISON ---------- */
+    const langSamples = {
+      python: { name: 'بايثون', code: '# Hello world! in Python\nprint("Hello world!")' },
+      scratch: { name: 'سكراتش', code: 'عند نقر العلم الأخضر ⚑\n  قل [Hello world!] لمدة (2) ثانية' },
+      smallbasic: { name: 'سمول بيزيك', code: "' Hello world! in Small Basic\nTextWindow.WriteLine(\"Hello world!\")" },
+      csharp: { name: 'سي شارب', code: 'class HelloWorld {\n  static void Main() {\n    System.Console.WriteLine("Hello world!");\n  }\n}' },
+      ruby: { name: 'روبي', code: '# Hello world! in Ruby\nputs "Hello world!"' },
+      c: { name: 'أنسي سي', code: '#include <stdio.h>\nint main(void) {\n  puts("Hello world!");\n  return 0;\n}' }
+    };
+    function initLangTabs() {
+      const tabs = document.getElementById('langTabs');
+      tabs.innerHTML = '';
+      Object.keys(langSamples).forEach((k, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'px-3 py-1 rounded-xl text-xs font-cairo font-bold cursor-pointer transition ' + (idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-white/15 text-white hover:bg-white/25');
+        btn.textContent = langSamples[k].name;
+        btn.onclick = () => {
+          Array.from(tabs.children).forEach(c => c.className = 'px-3 py-1 rounded-xl text-xs font-cairo font-bold cursor-pointer transition bg-white/15 text-white hover:bg-white/25');
+          btn.className = 'px-3 py-1 rounded-xl text-xs font-cairo font-bold cursor-pointer transition bg-amber-400 text-slate-950';
+          document.getElementById('langCodeBox').textContent = langSamples[k].code;
+          playSfx('click');
+        };
+        tabs.appendChild(btn);
+      });
+      document.getElementById('langCodeBox').textContent = langSamples.python.code;
+    }
+
+    /* ---------- SLIDE 9: CHEF GAME ---------- */
+    const chefCorrect = [
+      'اجمعي المكونات (طحين، حليب، بيض، سكر، زبدة)',
+      'اخلطي المكونات معاً حتى يصبح الخليط متجانساً',
+      'ضعي الخليط في المقلاة واطهيه لمدة دقيقتين',
+      'اقلبي الفطيرة حتى يصبح لونها بنياً وقدّميها'
+    ];
+    let chefPicked = [];
+    function resetChefGame() {
+      chefPicked = [];
+      const src = document.getElementById('chefSource');
+      const tgt = document.getElementById('chefTarget');
+      src.innerHTML = ''; tgt.innerHTML = '';
+      document.getElementById('chefFeedback').textContent = '';
+      [...chefCorrect].sort(() => Math.random() - 0.5).forEach(step => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full p-3 rounded-2xl bg-white/15 hover:bg-purple-500/50 border border-white/25 text-right font-cairo font-bold text-xs md:text-sm text-white cursor-pointer transition';
+        btn.textContent = step;
+        btn.onclick = () => {
+          if (step === chefCorrect[chefPicked.length]) {
+            chefPicked.push(step);
+            btn.disabled = true; btn.classList.add('opacity-35');
+            const item = document.createElement('div');
+            item.className = 'p-2.5 rounded-xl bg-emerald-100 border border-emerald-400 font-cairo font-bold text-xs text-emerald-950';
+            item.textContent = `${chefPicked.length}. ${step}`;
+            tgt.appendChild(item);
+            playSfx('success');
+            if (chefPicked.length === chefCorrect.length) {
+              document.getElementById('chefFeedback').innerHTML = '<span class="text-emerald-700">🎉 ممتاز! خوارزمية الفطيرة مرتبة بدقة ١٠٠٪!</span>';
+              launchConfetti(35);
+            }
+          } else {
+            document.getElementById('chefFeedback').innerHTML = '<span class="text-rose-600">❌ حاولي مرة أخرى! فكّري أي خطوة تأتي أولاً.</span>';
+            playSfx('error');
+          }
+        };
+        src.appendChild(btn);
+      });
+    }
+
+    /* ---------- SLIDE 10: FLOWCHART SHAPE MATCHING (5 SHAPES) ---------- */
+    const shapePairs = [
+      { id: 'oval', label: 'البداية / النهاية', svg: '<svg viewBox="0 0 80 28" class="w-14 h-5"><rect x="4" y="3" width="72" height="22" rx="11" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2.5"/></svg>', def: 'الإشارة إلى بداية ونهاية المقطع البرمجي' },
+      { id: 'para', label: 'الإدخال / الإخراج', svg: '<svg viewBox="0 0 80 28" class="w-14 h-5"><polygon points="15,3 76,3 65,25 4,25" fill="#6ee7b7" stroke="#059669" stroke-width="2.5"/></svg>', def: 'استقبال وعرض البيانات التي ستتم معالجتها' },
+      { id: 'rect', label: 'العمليات', svg: '<svg viewBox="0 0 80 28" class="w-14 h-5"><rect x="6" y="3" width="68" height="22" rx="4" fill="#fcd34d" stroke="#d97706" stroke-width="2.5"/></svg>', def: 'تنفيذ عملية رياضية أو مهمة محددة' },
+      { id: 'diam', label: 'اتخاذ القرار', svg: '<svg viewBox="0 0 80 30" class="w-14 h-6"><polygon points="40,2 76,15 40,28 4,15" fill="#93c5fd" stroke="#2563eb" stroke-width="2.5"/></svg>', def: 'اتخاذ قرارات (نعم/لا) أو اختبارات تحقق' },
+      { id: 'arrow', label: 'الأسهم', svg: '<svg viewBox="0 0 80 24" class="w-14 h-5"><line x1="10" y1="12" x2="64" y2="12" stroke="#f43f5e" stroke-width="3"/><polygon points="64,6 76,12 64,18" fill="#f43f5e"/></svg>', def: 'عرض التسلسل الذي يجب تنفيذ الخطوات به' }
+    ];
+    let selShape = null, matchedCount = 0;
+    function initShapeMatch() {
+      selShape = null; matchedCount = 0;
+      const sBox = document.getElementById('matchShapes');
+      const dBox = document.getElementById('matchDefs');
+      sBox.innerHTML = ''; dBox.innerHTML = '';
+      document.getElementById('matchFeedback').textContent = '';
+
+      shapePairs.forEach(p => {
+        const b = document.createElement('button');
+        b.dataset.id = p.id;
+        b.className = 'w-full p-2 rounded-2xl bg-white/15 hover:bg-white/25 border-2 border-white/25 flex items-center justify-between gap-2 cursor-pointer transition';
+        b.innerHTML = `<span class="font-cairo font-bold text-xs text-white">${p.label}</span>${p.svg}`;
+        b.onclick = () => {
+          if (b.disabled) return;
+          Array.from(sBox.children).forEach(x => x.classList.remove('border-amber-300', 'bg-amber-400/25'));
+          selShape = p.id; b.classList.add('border-amber-300', 'bg-amber-400/25'); playSfx('click');
+        };
+        sBox.appendChild(b);
+      });
+
+      [...shapePairs].sort(() => Math.random() - 0.5).forEach(p => {
+        const d = document.createElement('button');
+        d.dataset.id = p.id;
+        d.className = 'w-full p-2 rounded-2xl bg-slate-950/65 hover:bg-cyan-500/30 border-2 border-white/20 text-right font-cairo font-bold text-[11px] text-slate-100 cursor-pointer transition';
+        d.textContent = p.def;
+        d.onclick = () => {
+          if (!selShape || d.disabled) return;
+          if (selShape === p.id) {
+            d.disabled = true; d.classList.add('bg-emerald-600/60', 'border-emerald-300');
+            const sb = sBox.querySelector(`[data-id="${p.id}"]`);
+            sb.disabled = true; sb.classList.add('bg-emerald-600/60', 'border-emerald-300');
+            selShape = null; matchedCount++; playSfx('success');
+            document.getElementById('matchFeedback').innerHTML = matchedCount === 5
+              ? '<span class="text-emerald-300">🌟 أبدعتِ! جميع أشكال المخطط الانسيابي الخمسة متطابقة!</span>'
+              : '<span class="text-cyan-200">✔ إجابة صحيحة! واصلي المطابقة.</span>';
+            if (matchedCount === 5) launchConfetti(35);
+          } else {
+            document.getElementById('matchFeedback').innerHTML = '<span class="text-rose-200">❌ ليست المطابقة الصحيحة، حاولي مجدداً!</span>';
+            playSfx('error');
+          }
+        };
+        dBox.appendChild(d);
+      });
+    }
+
+    /* ---------- SLIDE 12: MBS PORTRAIT ---------- */
+    function handleMbsFallback(img) {
+      if (!img.dataset.triedLocal) {
+        img.dataset.triedLocal = '1';
+        img.src = '494236.jpeg.webp';
+      } else {
+        img.classList.add('hidden');
+        document.getElementById('mbsFallback').classList.remove('hidden');
+      }
+    }
+    function restoreMbsImage() {
+      try {
+        const saved = localStorage.getItem('mbsPortraitSaved');
+        if (saved) {
+          const img = document.getElementById('mbsImg');
+          img.src = saved; img.classList.remove('hidden');
+          document.getElementById('mbsFallback').classList.add('hidden');
+        }
+      } catch (e) {}
+    }
+
+    /* ---------- SLIDE 13: RECTANGLE AREA SIMULATOR ---------- */
+    let simTimer = null;
+    function runRectSimulation() {
+      clearInterval(simTimer);
+      const L = Math.max(1, Number(document.getElementById('rectLength').value) || 8);
+      const W = Math.max(1, Number(document.getElementById('rectWidth').value) || 5);
+      const area = L * W;
+      const lines = document.querySelectorAll('#rectCodeLines .code-line');
+      const consoleEl = document.getElementById('rectConsole');
+      const rectEl = document.getElementById('visualRect');
+      consoleEl.innerHTML = '';
+      lines.forEach(l => l.classList.remove('active-line'));
+      const outputs = [
+        'لنحسب مساحة المستطيل',
+        `اكتب طول المستطيل: ${L}`,
+        `اكتب عرض المستطيل: ${W}`,
+        `⚙️ حساب: area = ${L} × ${W} = ${area}`,
+        `✅ مساحة المستطيل هي: ${area}`
+      ];
+      let step = 0;
+      simTimer = setInterval(() => {
+        lines.forEach(l => l.classList.remove('active-line'));
+        if (step < lines.length) {
+          lines[step].classList.add('active-line');
+          const row = document.createElement('div');
+          row.className = step === 4 ? 'text-emerald-300 font-black' : 'text-slate-200';
+          row.textContent = outputs[step];
+          consoleEl.appendChild(row);
+          playSfx(step === 4 ? 'success' : 'click');
+          if (step === 4) {
+            rectEl.style.width = Math.min(240, Math.max(85, L * 14)) + 'px';
+            rectEl.style.height = Math.min(130, Math.max(60, W * 12)) + 'px';
+            rectEl.textContent = `المساحة = ${area}`;
+          }
+          step++;
+        } else clearInterval(simTimer);
+      }, 650);
+    }
+
+    /* ---------- SLIDE 14: EXERCISE 1 ---------- */
+    const ex1Correct = ['أدخل الرقمين.', 'احسب متوسط رقمين.', 'اعرض النتيجة على الشاشة.'];
+    let ex1Picked = [];
+    function resetEx1() {
+      ex1Picked = [];
+      const src = document.getElementById('ex1Source');
+      src.innerHTML = '';
+      document.getElementById('ex1Feedback').textContent = '';
+      document.getElementById('ex1Flowchart').innerHTML = 'رتّبي الخطوات بنجاح ليرسم المخطط الانسيابي نفسه تلقائياً ✨';
+      ['احسب متوسط رقمين.', 'اعرض النتيجة على الشاشة.', 'أدخل الرقمين.'].forEach(txt => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full p-3.5 rounded-2xl bg-white/15 hover:bg-cyan-500/40 border border-white/25 text-right font-cairo font-bold text-sm text-white cursor-pointer transition';
+        btn.textContent = txt;
+        btn.onclick = () => {
+          if (txt === ex1Correct[ex1Picked.length]) {
+            ex1Picked.push(txt); btn.disabled = true;
+            btn.classList.add('bg-emerald-600/60', 'border-emerald-300');
+            btn.textContent = `${ex1Picked.length}. ${txt} ✔`;
+            playSfx('success');
+            if (ex1Picked.length === 3) {
+              document.getElementById('ex1Feedback').innerHTML = '<span class="text-emerald-300">🎉 رائع! تم الترتيب وبناء المخطط الانسيابي بنجاح!</span>';
+              document.getElementById('ex1Flowchart').innerHTML = `
+                <svg viewBox="0 0 220 245" class="w-52 h-auto">
+                  <rect x="60" y="4" width="100" height="28" rx="14" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+                  <text x="110" y="22" text-anchor="middle" font-family="Cairo" font-size="12" font-weight="800" fill="#1e1b4b">البداية</text>
+                  <line x1="110" y1="32" x2="110" y2="48" stroke="#475569" stroke-width="2"/>
+                  <polygon points="40,48 190,48 175,80 25,80" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+                  <text x="110" y="68" text-anchor="middle" font-family="Cairo" font-size="12" font-weight="800" fill="#064e3b">أدخل الرقمين</text>
+                  <line x1="110" y1="80" x2="110" y2="96" stroke="#475569" stroke-width="2"/>
+                  <rect x="30" y="96" width="160" height="32" rx="6" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+                  <text x="110" y="116" text-anchor="middle" font-family="Cairo" font-size="12" font-weight="800" fill="#7c2d12">احسب متوسط رقمين</text>
+                  <line x1="110" y1="128" x2="110" y2="144" stroke="#475569" stroke-width="2"/>
+                  <polygon points="35,144 195,144 180,176 20,176" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+                  <text x="110" y="164" text-anchor="middle" font-family="Cairo" font-size="11" font-weight="800" fill="#064e3b">اعرض النتيجة على الشاشة</text>
+                  <line x1="110" y1="176" x2="110" y2="192" stroke="#475569" stroke-width="2"/>
+                  <rect x="60" y="192" width="100" height="28" rx="14" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+                  <text x="110" y="210" text-anchor="middle" font-family="Cairo" font-size="12" font-weight="800" fill="#1e1b4b">النهاية</text>
+                </svg>`;
+              launchConfetti(35);
+            }
+          } else {
+            document.getElementById('ex1Feedback').innerHTML = '<span class="text-rose-200">❌ تأكدي من الترتيب: مدخلات ← عملية ← مخرجات!</span>';
+            playSfx('error');
+          }
+        };
+        src.appendChild(btn);
+      });
+    }
+
+    /* ---------- SLIDE 15: EX2 TIMER ---------- */
+    let ex2Sec = 120, ex2Int = null;
+    function renderEx2Timer() {
+      const m = String(Math.floor(ex2Sec / 60)).padStart(2, '0');
+      const s = String(ex2Sec % 60).padStart(2, '0');
+      document.getElementById('ex2TimerText').textContent = `${m}:${s}`;
+    }
+    function toggleEx2Timer() {
+      if (ex2Int) { clearInterval(ex2Int); ex2Int = null; document.getElementById('ex2TimerBtn').textContent = '▶ ابدأي'; }
+      else {
+        document.getElementById('ex2TimerBtn').textContent = '⏸ إيقاف';
+        ex2Int = setInterval(() => {
+          if (ex2Sec > 0) { ex2Sec--; renderEx2Timer(); }
+          else { clearInterval(ex2Int); ex2Int = null; document.getElementById('ex2TimerBtn').textContent = '▶ ابدأي'; playSfx('fanfare'); }
+        }, 1000);
+      }
+    }
+    function resetEx2Timer() { clearInterval(ex2Int); ex2Int = null; ex2Sec = 120; document.getElementById('ex2TimerBtn').textContent = '▶ ابدأي'; renderEx2Timer(); }
+
+    /* ---------- SLIDE 16: TRAFFIC LIGHT ---------- */
+    const tfCounts = { green: 0, yellow: 0, red: 0 };
+    function voteTraffic(c) {
+      tfCounts[c]++;
+      document.getElementById('tfGreen').textContent = tfCounts.green;
+      document.getElementById('tfYellow').textContent = tfCounts.yellow;
+      document.getElementById('tfRed').textContent = tfCounts.red;
+      playSfx('click');
+    }
+
+    /* ---------- SLIDE 17: CHALLENGES BOARD ---------- */
+    const chalList = [
+      'التمييز بين أشكال المخطط الانسيابي',
+      'كتابة الخوارزمية بالترتيب الصحيح',
+      'استخدام بيئة PyCharm وتشغيل الكود',
+      'فهم لغة الآلة والمحوّل البرمجي',
+      'تحويل المسألة الرياضية إلى خطوات',
+      'قراءة كود بايثون وأمر print()'
+    ];
+    let chalState = { votes: [0,0,0,0,0,0], custom: [] };
+    function loadChallenges() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('lesson1ChallengesV3'));
+        if (raw && Array.isArray(raw.votes)) chalState = raw;
+      } catch (e) {}
+      renderChallenges();
+    }
+    function saveChallenges() { try { localStorage.setItem('lesson1ChallengesV3', JSON.stringify(chalState)); } catch (e) {} }
+    function renderChallenges() {
+      const grid = document.getElementById('challengesGrid');
+      const board = document.getElementById('customChalBoard');
+      grid.innerHTML = ''; board.innerHTML = '';
+      let total = 0;
+      chalList.forEach((label, i) => {
+        const v = chalState.votes[i] || 0; total += v;
+        const btn = document.createElement('button');
+        btn.className = 'p-3 rounded-2xl border-2 text-right flex items-center justify-between gap-2 cursor-pointer transition ' +
+          (v > 0 ? 'bg-purple-100 border-purple-500' : 'bg-slate-50 hover:bg-purple-50 border-slate-200');
+        btn.innerHTML = `<span class="font-cairo font-bold text-xs text-indigo-950">${label}</span>
+          <span class="px-2.5 py-0.5 rounded-xl font-code font-black text-xs ${v > 0 ? 'bg-purple-700 text-white' : 'bg-slate-200 text-slate-600'}">${v}</span>`;
+        btn.onclick = () => { chalState.votes[i] = v + 1; saveChallenges(); renderChallenges(); playSfx('click'); };
+        grid.appendChild(btn);
+      });
+      document.getElementById('challengesCount').textContent = `${total + chalState.custom.length} مشاركة`;
+
+      const colors = ['bg-amber-100 border-amber-300', 'bg-pink-100 border-pink-300', 'bg-cyan-100 border-cyan-300', 'bg-emerald-100 border-emerald-300'];
+      if (!chalState.custom.length) {
+        board.innerHTML = '<div class="text-center text-xs text-slate-400 font-cairo font-bold py-3">لا توجد تحديات مضافة بعد ✨</div>';
+      } else {
+        chalState.custom.forEach((it, idx) => {
+          const note = document.createElement('div');
+          note.className = `p-2.5 rounded-2xl border ${colors[idx % colors.length]} flex items-start justify-between gap-2`;
+          note.innerHTML = `<div class="text-right"><div class="font-cairo font-extrabold text-xs text-slate-900">${it.text}</div>${it.author ? `<div class="text-[10px] text-slate-600 font-bold">— ${it.author}</div>` : ''}</div>
+            <button onclick="removeChallenge(${idx})" class="text-rose-600 font-bold text-xs cursor-pointer">✕</button>`;
+          board.appendChild(note);
+        });
+      }
+    }
+    function addCustomChallenge() {
+      const inp = document.getElementById('customChalInput');
+      const auth = document.getElementById('customChalAuthor');
+      if (!inp.value.trim()) return;
+      chalState.custom.unshift({ text: inp.value.trim(), author: auth.value.trim() });
+      inp.value = ''; auth.value = '';
+      saveChallenges(); renderChallenges(); playSfx('success');
+    }
+    function removeChallenge(idx) { chalState.custom.splice(idx, 1); saveChallenges(); renderChallenges(); playSfx('click'); }
+    function clearChallenges() {
+      chalState = { votes: [0,0,0,0,0,0], custom: [] };
+      saveChallenges(); renderChallenges();
+      document.getElementById('chalStatus').textContent = 'تم مسح اللوحة بنجاح.';
+      playSfx('click');
+    }
+    function copyChallenges() {
+      const lines = ['📌 ملخص أبرز تحديات درس (ما البرنامج؟) للحصة القادمة:'];
+      chalList.forEach((c, i) => { if (chalState.votes[i] > 0) lines.push(`• ${c} (${chalState.votes[i]} أصوات)`); });
+      chalState.custom.forEach(it => lines.push(`• ${it.text}${it.author ? ' — ' + it.author : ''}`));
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n'); document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      document.getElementById('chalStatus').textContent = '✅ تم نسخ ملخص التحديات بنجاح!';
+      playSfx('success');
+    }
+
+    /* ---------- INTERACTIVE FALLING PYTHON & CODE BACKGROUND + CONFETTI ---------- */
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const confCanvas = document.getElementById('confettiCanvas');
+    const confCtx = confCanvas.getContext('2d');
+    let bgItems = [], confParticles = [], mouse = { x: -999, y: -999 };
+    const symbols = ['🐍', 'PC', 'PyCharm', '{}', '0', '1', 'print()', '◇', '▭'];
+
+    function resizeCanvases() {
+      bgCanvas.width = confCanvas.width = window.innerWidth;
+      bgCanvas.height = confCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvases);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    function initBgParticles() {
+      bgItems = Array.from({ length: 30 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vy: 0.45 + Math.random() * 0.6,
+        vx: (Math.random() - 0.5) * 0.3,
+        sym: symbols[Math.floor(Math.random() * symbols.length)],
+        size: 14 + Math.random() * 14,
+        alpha: 0.16 + Math.random() * 0.22
+      }));
+    }
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      bgItems.forEach(p => {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 120) { p.x += (dx / dist) * 1.8; p.y += (dy / dist) * 1.8; }
+        p.y += p.vy; p.x += p.vx;
+        if (p.y > bgCanvas.height + 30) { p.y = -20; p.x = Math.random() * bgCanvas.width; }
+        bgCtx.save();
+        bgCtx.globalAlpha = p.alpha;
+        bgCtx.font = `700 ${p.size}px "JetBrains Mono", sans-serif`;
+        bgCtx.fillStyle = '#fde68a';
+        bgCtx.fillText(p.sym, p.x, p.y);
+        bgCtx.restore();
+      });
+      requestAnimationFrame(animateBg);
+    }
+
+    function launchConfetti(count = 70) {
+      const palette = ['#f59e0b', '#06b6d4', '#f43f5e', '#10b981', '#a855f7'];
+      for (let i = 0; i < count; i++) {
+        confParticles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 280,
+          y: window.innerHeight * 0.35,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -4 - Math.random() * 8,
+          color: palette[i % palette.length],
+          size: 5 + Math.random() * 6,
+          life: 110
+        });
+      }
+    }
+    function animateConfetti() {
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confParticles = confParticles.filter(p => p.life > 0);
+      confParticles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.life--;
+        confCtx.fillStyle = p.color;
+        confCtx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    window.onload = () => {
+      resizeCanvases(); initBgParticles(); animateBg(); animateConfetti();
+      buildNavUI(); loadTeams(); initRules(); initBits(); initMorning();
+      initLangTabs(); resetChefGame(); initShapeMatch(); resetEx1();
+      restoreMbsImage(); loadChallenges();
+    };
+  </script>
+</body>
+</html>
